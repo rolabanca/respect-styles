@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESPECT Styles Assessment</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-dark: #1a1a2e;
+  --bg-card: #16213e;
+  --bg-light: #f8f9fc;
+  --bg-white: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #5a5f7a;
+  --text-light: #8b90a5;
+  --text-on-dark: #e8e9f0;
+  --accent-coral: #e8604c;
+  --accent-coral-light: #fef0ee;
+  --border: #e2e4ec;
+  --border-hover: #c5c8d6;
+  --shadow-sm: 0 1px 3px rgba(26,26,46,0.06);
+  --shadow-md: 0 4px 12px rgba(26,26,46,0.1);
+  --shadow-lg: 0 8px 30px rgba(26,26,46,0.12);
+  --shadow-xl: 0 16px 48px rgba(26,26,46,0.16);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --color-R: #e8604c;
+  --color-R-light: #fef0ee;
+  --color-R-bg: #fef0ee;
+  --color-E: #e8a44c;
+  --color-E-light: #fef6ee;
+  --color-E-bg: #fef6ee;
+  --color-S: #4ca8e8;
+  --color-S-light: #eef6fe;
+  --color-S-bg: #eef6fe;
+  --color-P: #9b59b6;
+  --color-P-light: #f5eef8;
+  --color-P-bg: #f5eef8;
+  --color-X: #2ecc71;
+  --color-X-light: #eefbf3;
+  --color-X-bg: #eefbf3;
+  --color-C: #e84c8a;
+  --color-C-light: #feeeF5;
+  --color-C-bg: #feeeF5;
+  --color-T: #6c5ce7;
+  --color-T-light: #f0eefe;
+  --color-T-bg: #f0eefe;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  display: none;
+  align-items: center;
+  gap: 16px;
+  backdrop-filter: blur(12px);
+}
+
+.progress-bar-container.visible { display: flex; }
+
+.progress-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  min-width: 90px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-S), var(--accent-coral));
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+.progress-steps {
+  display: flex;
+  gap: 6px;
+}
+
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: var(--transition);
+}
+
+.progress-dot.active { background: var(--accent-coral); }
+.progress-dot.completed { background: var(--color-S); }
+
+/* ===== SCREEN LAYOUT ===== */
+.screen {
+  display: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  padding: 80px 24px 60px;
+  max-width: 780px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.screen.welcome-screen {
+  padding-top: 40px;
+  max-width: 860px;
+}
+
+.screen.results-screen {
+  max-width: 860px;
+  padding-bottom: 100px;
+}
+
+/* ===== WELCOME SCREEN ===== */
+.welcome-hero {
+  text-align: center;
+  padding: 60px 0 40px;
+}
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-coral-light);
+  color: var(--accent-coral);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.welcome-title {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--bg-dark);
+  line-height: 1.15;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.welcome-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin: 0 auto 48px;
+  line-height: 1.65;
+}
+
+/* RESPECT Letters */
+.respect-letters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.respect-letter-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  min-width: 90px;
+  transition: var(--transition);
+  cursor: default;
+}
+
+.respect-letter-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.respect-letter {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.respect-letter-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.respect-letter-card:nth-child(1) .respect-letter { color: var(--color-R); }
+.respect-letter-card:nth-child(2) .respect-letter { color: var(--color-E); }
+.respect-letter-card:nth-child(3) .respect-letter { color: var(--color-S); }
+.respect-letter-card:nth-child(4) .respect-letter { color: var(--color-P); }
+.respect-letter-card:nth-child(5) .respect-letter { color: var(--color-X); }
+.respect-letter-card:nth-child(6) .respect-letter { color: var(--color-C); }
+.respect-letter-card:nth-child(7) .respect-letter { color: var(--color-T); }
+
+/* Name/Email Fields */
+.welcome-fields {
+  max-width: 420px;
+  margin: 0 auto 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.input-group input {
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg-white);
+  transition: var(--transition);
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: var(--color-S);
+  box-shadow: 0 0 0 3px rgba(76,168,232,0.15);
+}
+
+.input-group input::placeholder {
+  color: var(--text-light);
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 36px;
+  background: var(--accent-coral);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+  outline: none;
+  min-width: 180px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #d4513e;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--bg-white);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+  outline: none;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== QUESTION SCREENS ===== */
+.question-header {
+  margin-bottom: 32px;
+}
+
+.question-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-coral);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.question-text {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--bg-dark);
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.question-hint {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+.selection-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 12px;
+  transition: var(--transition);
+}
+
+.selection-counter.complete {
+  border-color: var(--color-X);
+  color: var(--color-X);
+  background: var(--color-X-light);
+}
+
+.selection-counter .count {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.selection-counter.complete .count {
+  color: var(--color-X);
+}
+
+/* ===== OPTION CARDS ===== */
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+  position: relative;
+}
+
+.option-card:hover:not(.disabled) {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(2px);
+}
+
+.option-card.selected {
+  border-color: var(--color-S);
+  background: var(--color-S-bg);
+  box-shadow: 0 0 0 3px rgba(76,168,232,0.12);
+}
+
+.option-card.disabled:not(.selected) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.option-check {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  background: var(--bg-white);
+}
+
+.option-card.radio .option-check {
+  border-radius: 50%;
+}
+
+.option-card.selected .option-check {
+  background: var(--color-S);
+  border-color: var(--color-S);
+}
+
+.option-check svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.option-card.selected .option-check svg {
+  opacity: 1;
+}
+
+.option-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.option-card.selected .option-text {
+  color: var(--bg-dark);
+  font-weight: 600;
+}
+
+/* Something else input */
+.something-else-input {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  width: 100%;
+  outline: none;
+  transition: var(--transition);
+  display: none;
+}
+
+.something-else-input.visible {
+  display: block;
+}
+
+.something-else-input:focus {
+  border-color: var(--color-S);
+  box-shadow: 0 0 0 3px rgba(76,168,232,0.15);
+}
+
+/* ===== NAV BUTTONS ===== */
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.nav-buttons .btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  border-radius: var(--radius-sm);
+}
+
+.nav-buttons .btn-back:hover {
+  color: var(--text-primary);
+  background: var(--bg-white);
+}
+
+/* ===== RESULTS SCREEN ===== */
+.results-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.results-confetti {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.results-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--bg-dark);
+  margin-bottom: 8px;
+  letter-spacing: -0.4px;
+}
+
+.results-name {
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+/* Top Style Hero */
+.top-style-hero {
+  background: var(--bg-white);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.top-style-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.top-style-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.top-style-name {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
+}
+
+.top-style-name.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.top-style-desc {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.65;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.6s;
+}
+
+.top-style-desc.revealed {
+  opacity: 1;
+}
+
+/* RESPECT Chart */
+.chart-section {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--bg-dark);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-light);
+}
+
+.chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.chart-label {
+  min-width: 110px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.chart-label .chart-letter {
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+.chart-bar-track {
+  flex: 1;
+  height: 28px;
+  background: var(--bg-light);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.chart-bar-fill {
+  height: 100%;
+  border-radius: 14px;
+  width: 0%;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  min-width: 0;
+}
+
+.chart-bar-fill.animated {
+  /* width set dynamically */
+}
+
+.chart-score {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  min-width: 16px;
+  text-align: center;
+}
+
+.chart-score-outside {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-light);
+  min-width: 24px;
+  text-align: center;
+}
+
+/* Directness Section */
+.directness-section {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.directness-result {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.directness-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
+.directness-meter {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.meter-segment {
+  height: 8px;
+  width: 60px;
+  border-radius: 4px;
+  background: var(--border);
+  transition: background 0.5s ease;
+}
+
+.directness-labels {
+  display: flex;
+  justify-content: space-between;
+  width: 188px;
+  margin-top: 4px;
+}
+
+.directness-labels span {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* Coaching Areas */
+.areas-section {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.areas-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.area-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--bg-light);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.area-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-coral);
+}
+
+/* Reflection Section */
+.reflection-section {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.reflection-prompt {
+  margin-bottom: 24px;
+}
+
+.reflection-prompt:last-child {
+  margin-bottom: 0;
+}
+
+.reflection-prompt label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.reflection-prompt textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-primary);
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  transition: var(--transition);
+}
+
+.reflection-prompt textarea:focus {
+  border-color: var(--color-S);
+  box-shadow: 0 0 0 3px rgba(76,168,232,0.15);
+}
+
+.reflection-prompt textarea::placeholder {
+  color: var(--text-light);
+}
+
+/* Action Buttons */
+.results-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+.copy-success {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-X);
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.copy-success.visible {
+  display: flex;
+}
+
+/* ===== FOOTER ===== */
+.app-footer {
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 12px;
+  color: var(--text-light);
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .welcome-title { font-size: 30px; }
+  .welcome-subtitle { font-size: 16px; }
+  .respect-letters { gap: 6px; }
+  .respect-letter-card { min-width: 42px; padding: 10px 8px; }
+  .respect-letter { font-size: 22px; }
+  .respect-letter-label { font-size: 9px; }
+  .question-text { font-size: 20px; }
+  .screen { padding: 70px 16px 40px; }
+  .top-style-hero { padding: 28px 20px; }
+  .top-style-name { font-size: 28px; }
+  .chart-section, .directness-section, .areas-section, .reflection-section { padding: 24px 18px; }
+  .chart-label { min-width: 80px; font-size: 12px; }
+  .results-title { font-size: 26px; }
+  .meter-segment { width: 40px; }
+  .option-card { padding: 14px 16px; }
+  .nav-buttons { flex-direction: column-reverse; }
+  .nav-buttons .btn-primary { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .respect-letter-label { display: none; }
+  .respect-letter-card { min-width: 36px; padding: 8px 6px; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.animate-in-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.animate-in-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.animate-in-delay-3 { animation-delay: 0.3s; opacity: 0; }
+.animate-in-delay-4 { animation-delay: 0.4s; opacity: 0; }
+.animate-in-delay-5 { animation-delay: 0.5s; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="app-container">
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container" id="progressBar">
+    <span class="progress-label" id="progressLabel">Step 1 of 5</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-steps">
+      <div class="progress-dot" data-step="1"></div>
+      <div class="progress-dot" data-step="2"></div>
+      <div class="progress-dot" data-step="3"></div>
+      <div class="progress-dot" data-step="4"></div>
+      <div class="progress-dot" data-step="5"></div>
+    </div>
+  </div>
+
+  <!-- WELCOME SCREEN -->
+  <div class="screen welcome-screen active" id="screen-welcome">
+    <div class="welcome-hero">
+      <div class="welcome-badge">Coaching Assessment</div>
+      <h1 class="welcome-title">RESPECT Styles<br>Assessment</h1>
+      <p class="welcome-subtitle">Discover your natural coaching style through the RESPECT framework - seven distinct approaches that define how coaches create impact with their members.</p>
+
+      <div class="respect-letters">
+        <div class="respect-letter-card">
+          <span class="respect-letter">R</span>
+          <span class="respect-letter-label">Rallier</span>
+        </div>
+        <div class="respect-letter-card">
+          <span class="respect-letter">E</span>
+          <span class="respect-letter-label">Educator</span>
+        </div>
+        <div class="respect-letter-card">
+          <span class="respect-letter">S</span>
+          <span class="respect-letter-label">Strategist</span>
+        </div>
+        <div class="respect-letter-card">
+          <span class="respect-letter">P</span>
+          <span class="respect-letter-label">Provocateur</span>
+        </div>
+        <div class="respect-letter-card">
+          <span class="respect-letter">E</span>
+          <span class="respect-letter-label">Explorer</span>
+        </div>
+        <div class="respect-letter-card">
+          <span class="respect-letter">C</span>
+          <span class="respect-letter-label">Confidant</span>
+        </div>
+        <div class="respect-letter-card">
+          <span class="respect-letter">T</span>
+          <span class="respect-letter-label">Transformer</span>
+        </div>
+      </div>
+
+      <div class="welcome-fields">
+        <div class="input-group">
+          <label for="userName">Your Name</label>
+          <input type="text" id="userName" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <div class="input-group">
+          <label for="userEmail">Email Address</label>
+          <input type="email" id="userEmail" placeholder="you@example.com" autocomplete="email">
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btnBegin" disabled>
+        Begin Assessment
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Q1 SCREEN -->
+  <div class="screen" id="screen-q1">
+    <div class="question-header">
+      <div class="question-number">Question 1</div>
+      <div class="question-text">When you coach, which 3 of these do you spend the most time on with your members?</div>
+      <div class="question-hint">Select exactly 3 options</div>
+      <div class="selection-counter" id="q1Counter">
+        <span class="count" id="q1Count">0</span> / 3 selected
+      </div>
+    </div>
+    <div class="options-grid" id="q1Options">
+      <div class="option-card" data-value="R" data-q="1">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Getting motivated and taking action on their goals</span>
+      </div>
+      <div class="option-card" data-value="E" data-q="1">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Developing skills to be more effective in their role</span>
+      </div>
+      <div class="option-card" data-value="S" data-q="1">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Thinking through complex problems or high-stakes situations</span>
+      </div>
+      <div class="option-card" data-value="P" data-q="1">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Challenging their thinking and questioning their assumptions</span>
+      </div>
+      <div class="option-card" data-value="X" data-q="1">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Generating new ideas and broadening their perspective</span>
+      </div>
+      <div class="option-card" data-value="C" data-q="1">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Creating a safe space to speak openly and authentically</span>
+      </div>
+      <div class="option-card" data-value="T" data-q="1">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Growing into their full potential</span>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-back" onclick="goToScreen('screen-welcome')">Back</button>
+      <button class="btn-primary" id="btnQ1Next" disabled onclick="goToScreen('screen-q2')">
+        Next
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Q2 SCREEN -->
+  <div class="screen" id="screen-q2">
+    <div class="question-header">
+      <div class="question-number">Question 2</div>
+      <div class="question-text">When sharing observations or feedback, I prefer to be:</div>
+      <div class="question-hint">Select one</div>
+    </div>
+    <div class="options-grid" id="q2Options">
+      <div class="option-card radio" data-value="direct" data-q="2">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Very direct - straightforward, even if it's uncomfortable</span>
+      </div>
+      <div class="option-card radio" data-value="balanced" data-q="2">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Balanced - direct while still being considerate</span>
+      </div>
+      <div class="option-card radio" data-value="indirect" data-q="2">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Tactful - thoughtful and considerate when sharing observations</span>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-back" onclick="goToScreen('screen-q1')">Back</button>
+      <button class="btn-primary" id="btnQ2Next" disabled onclick="goToScreen('screen-q3')">
+        Next
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Q3 SCREEN -->
+  <div class="screen" id="screen-q3">
+    <div class="question-header">
+      <div class="question-number">Question 3</div>
+      <div class="question-text">When helping people work through challenges, I prefer to:</div>
+      <div class="question-hint">Select one</div>
+    </div>
+    <div class="options-grid" id="q3Options">
+      <div class="option-card radio" data-value="direct" data-q="3">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Lean toward sharing my perspective and feedback</span>
+      </div>
+      <div class="option-card radio" data-value="balanced" data-q="3">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Balance sharing my perspective with asking questions</span>
+      </div>
+      <div class="option-card radio" data-value="indirect" data-q="3">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Lean toward asking questions that help them find their own answers</span>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-back" onclick="goToScreen('screen-q2')">Back</button>
+      <button class="btn-primary" id="btnQ3Next" disabled onclick="goToScreen('screen-q4')">
+        Next
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Q4 SCREEN -->
+  <div class="screen" id="screen-q4">
+    <div class="question-header">
+      <div class="question-number">Question 4</div>
+      <div class="question-text">My coaching engagement would be successful if I helped them...</div>
+      <div class="question-hint">Select exactly 3 options</div>
+      <div class="selection-counter" id="q4Counter">
+        <span class="count" id="q4Count">0</span> / 3 selected
+      </div>
+    </div>
+    <div class="options-grid" id="q4Options">
+      <div class="option-card" data-value="R" data-q="4">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Take more action</span>
+      </div>
+      <div class="option-card" data-value="E" data-q="4">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Gain new skills and capabilities</span>
+      </div>
+      <div class="option-card" data-value="S" data-q="4">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Solve complex problems</span>
+      </div>
+      <div class="option-card" data-value="P" data-q="4">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Face uncomfortable truths</span>
+      </div>
+      <div class="option-card" data-value="X" data-q="4">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Explore new possibilities</span>
+      </div>
+      <div class="option-card" data-value="C" data-q="4">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Feel supported and understood</span>
+      </div>
+      <div class="option-card" data-value="T" data-q="4">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Explore who they are capable of becoming</span>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-back" onclick="goToScreen('screen-q3')">Back</button>
+      <button class="btn-primary" id="btnQ4Next" disabled onclick="goToScreen('screen-q5')">
+        Next
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Q5 SCREEN -->
+  <div class="screen" id="screen-q5">
+    <div class="question-header">
+      <div class="question-number">Question 5</div>
+      <div class="question-text">In which areas do you have the most experience coaching?</div>
+      <div class="question-hint">Select all that apply</div>
+    </div>
+    <div class="options-grid" id="q5Options">
+      <div class="option-card" data-value="Leading and developing my team" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Leading and developing my team</span>
+      </div>
+      <div class="option-card" data-value="Communicating with more influence" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Communicating with more influence</span>
+      </div>
+      <div class="option-card" data-value="Navigating difficult relationships at work" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Navigating difficult relationships at work</span>
+      </div>
+      <div class="option-card" data-value="Growing in my career" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Growing in my career</span>
+      </div>
+      <div class="option-card" data-value="Building confidence in myself" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Building confidence in myself</span>
+      </div>
+      <div class="option-card" data-value="Managing my time and priorities" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Managing my time and priorities</span>
+      </div>
+      <div class="option-card" data-value="Managing stress and finding better balance" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Managing stress and finding better balance</span>
+      </div>
+      <div class="option-card" data-value="Improving my physical health and habits" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Improving my physical health and habits</span>
+      </div>
+      <div class="option-card" data-value="Finding more purpose and fulfillment" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Finding more purpose and fulfillment</span>
+      </div>
+      <div class="option-card" data-value="Thinking through difficult or high-stakes decisions" data-q="5">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Thinking through difficult or high-stakes decisions</span>
+      </div>
+      <div class="option-card" data-value="Something else" data-q="5" id="somethingElseCard">
+        <div class="option-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <span class="option-text">Something else</span>
+      </div>
+    </div>
+    <input type="text" class="something-else-input" id="somethingElseInput" placeholder="Please describe..." maxlength="200">
+    <div class="nav-buttons" style="margin-top:24px;">
+      <button class="btn-back" onclick="goToScreen('screen-q4')">Back</button>
+      <button class="btn-primary" id="btnQ5Next" disabled onclick="showResults()">
+        See My Results
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="screen results-screen" id="screen-results">
+    <div class="results-header animate-in">
+      <div class="results-confetti">Assessment Complete</div>
+      <h2 class="results-title">Your RESPECT Profile</h2>
+      <div class="results-name" id="resultsName"></div>
+    </div>
+
+    <!-- Top Style Hero -->
+    <div class="top-style-hero animate-in animate-in-delay-1" id="topStyleHero">
+      <div class="top-style-label">Your Primary Coaching Style</div>
+      <div class="top-style-name" id="topStyleName"></div>
+      <div class="top-style-desc" id="topStyleDesc"></div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-section animate-in animate-in-delay-2">
+      <div class="section-title">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        RESPECT Scores
+      </div>
+      <div class="chart-bars" id="chartBars"></div>
+    </div>
+
+    <!-- Directness -->
+    <div class="directness-section animate-in animate-in-delay-3">
+      <div class="section-title">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+        Directness Level
+      </div>
+      <div class="directness-result">
+        <div class="directness-badge" id="directnessLabel"></div>
+        <div>
+          <div class="directness-meter" id="directnessMeter">
+            <div class="meter-segment" data-level="indirect"></div>
+            <div class="meter-segment" data-level="balanced"></div>
+            <div class="meter-segment" data-level="direct"></div>
+          </div>
+          <div class="directness-labels">
+            <span>Indirect</span>
+            <span>Balanced</span>
+            <span>Direct</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coaching Areas -->
+    <div class="areas-section animate-in animate-in-delay-4">
+      <div class="section-title">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        Coaching Experience Areas
+      </div>
+      <div class="areas-tags" id="areasTags"></div>
+    </div>
+
+    <!-- Reflections -->
+    <div class="reflection-section animate-in animate-in-delay-5">
+      <div class="section-title">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Reflections
+      </div>
+      <div class="reflection-prompt">
+        <label>Now, imagine being paired with a member who is looking for exactly these strengths. Describe that experience.</label>
+        <textarea id="reflection1" placeholder="What would it feel like to coach someone who values exactly what you bring?"></textarea>
+      </div>
+      <div class="reflection-prompt">
+        <label>Next, imagine being paired with a member who wants the exact opposite of what you give. Describe that experience.</label>
+        <textarea id="reflection2" placeholder="What would that coaching relationship feel like? What challenges might arise?"></textarea>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="results-actions">
+      <button class="btn-primary" onclick="copyResults()">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy Results
+      </button>
+      <button class="btn-secondary" onclick="startOver()">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+        Start Over
+      </button>
+    </div>
+    <div class="copy-success" id="copySuccess">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+      Copied to clipboard
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    RESPECT Styles Framework by Dr. David Morelli, MCC
+  </footer>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ===== DATA =====
+  const STYLES = {
+    R: { key: 'R', name: 'Rallier', color: '#e8604c', colorLight: '#fef0ee',
+         desc: 'Moves member forward with accountability, action plans, and motivation to achieve measurable results. As a Rallier, you bring energy and momentum to coaching relationships - you help your members stop overthinking and start doing.' },
+    E: { key: 'E', name: 'Educator', color: '#e8a44c', colorLight: '#fef6ee',
+         desc: 'Fills skills and knowledge gaps, builds capabilities, and shares relevant tools and frameworks. As an Educator, you empower your members with practical skills and knowledge they can apply immediately in their roles.' },
+    S: { key: 'S', name: 'Strategist', color: '#4ca8e8', colorLight: '#eef6fe',
+         desc: 'Helps member solve problems, identify patterns, and turn complexity into clear plans. As a Strategist, you serve as a thought partner - bringing structure and clarity to your members\' most challenging situations.' },
+    P: { key: 'P', name: 'Provocateur', color: '#9b59b6', colorLight: '#f5eef8',
+         desc: 'Challenges member\'s thinking and actions, surfaces uncomfortable truths, and helps them make better decisions. As a Provocateur, you are willing to go where others will not - asking the hard questions that drive real growth.' },
+    X: { key: 'X', name: 'Explorer', color: '#2ecc71', colorLight: '#eefbf3',
+         desc: 'Seeks out new thoughts and ideas, assists in self-discovery, and fosters innovation and expanded thinking. As an Explorer, you help your members see beyond their current frame - opening doors to possibilities they had not considered.' },
+    C: { key: 'C', name: 'Confidant', color: '#e84c8a', colorLight: '#feeef5',
+         desc: 'Listens deeply, creates space for vulnerability and authenticity, and helps them feel safe and truly seen. As a Confidant, you build the psychological safety that makes all other growth possible.' },
+    T: { key: 'T', name: 'Transformer', color: '#6c5ce7', colorLight: '#f0eefe',
+         desc: 'Sees the member\'s potential, expands their inner capacities, and empowers them to move from challenge to opportunity. As a Transformer, you help your members access parts of themselves they did not know existed.' }
+  };
+
+  const STYLE_ORDER = ['R', 'E', 'S', 'P', 'X', 'C', 'T'];
+
+  // ===== STATE =====
+  let answers = {
+    q1: [],  // Array of style keys
+    q2: null, // 'direct', 'balanced', 'indirect'
+    q3: null,
+    q4: [],  // Array of style keys
+    q5: [],  // Array of strings
+    somethingElseText: ''
+  };
+
+  let currentScreen = 'screen-welcome';
+
+  // ===== INIT =====
+  function init() {
+    setupWelcome();
+    setupMultiSelect('q1', 3);
+    setupSingleSelect('q2');
+    setupSingleSelect('q3');
+    setupMultiSelect('q4', 3);
+    setupQ5();
+
+    // Show welcome with animation
+    requestAnimationFrame(function() {
+      var el = document.getElementById('screen-welcome');
+      el.classList.add('visible');
+    });
+  }
+
+  // ===== WELCOME =====
+  function setupWelcome() {
+    var nameInput = document.getElementById('userName');
+    var emailInput = document.getElementById('userEmail');
+    var btnBegin = document.getElementById('btnBegin');
+
+    function checkWelcome() {
+      var nameOk = nameInput.value.trim().length > 0;
+      var emailOk = emailInput.value.trim().length > 0;
+      btnBegin.disabled = !(nameOk && emailOk);
+    }
+
+    nameInput.addEventListener('input', checkWelcome);
+    emailInput.addEventListener('input', checkWelcome);
+
+    btnBegin.addEventListener('click', function() {
+      goToScreen('screen-q1');
+    });
+  }
+
+  // ===== MULTI-SELECT (Q1, Q4) =====
+  function setupMultiSelect(qKey, maxSelect) {
+    var container = document.getElementById(qKey + 'Options');
+    var cards = container.querySelectorAll('.option-card');
+    var countEl = document.getElementById(qKey + 'Count');
+    var counterEl = document.getElementById(qKey + 'Counter');
+    var btnNext = document.getElementById('btn' + qKey.toUpperCase() + 'Next');
+
+    cards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        var value = card.getAttribute('data-value');
+        var idx = answers[qKey].indexOf(value);
+
+        if (card.classList.contains('selected')) {
+          card.classList.remove('selected');
+          if (idx > -1) answers[qKey].splice(idx, 1);
+        } else {
+          if (answers[qKey].length >= maxSelect) return;
+          card.classList.add('selected');
+          answers[qKey].push(value);
+        }
+
+        var count = answers[qKey].length;
+        countEl.textContent = count;
+
+        if (count >= maxSelect) {
+          counterEl.classList.add('complete');
+          cards.forEach(function(c) {
+            if (!c.classList.contains('selected')) c.classList.add('disabled');
+          });
+        } else {
+          counterEl.classList.remove('complete');
+          cards.forEach(function(c) { c.classList.remove('disabled'); });
+        }
+
+        btnNext.disabled = count !== maxSelect;
+      });
+    });
+  }
+
+  // ===== SINGLE SELECT (Q2, Q3) =====
+  function setupSingleSelect(qKey) {
+    var container = document.getElementById(qKey + 'Options');
+    var cards = container.querySelectorAll('.option-card');
+    var btnNext = document.getElementById('btn' + qKey.toUpperCase() + 'Next');
+
+    cards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        cards.forEach(function(c) { c.classList.remove('selected'); });
+        card.classList.add('selected');
+        answers[qKey] = card.getAttribute('data-value');
+        btnNext.disabled = false;
+      });
+    });
+  }
+
+  // ===== Q5 =====
+  function setupQ5() {
+    var container = document.getElementById('q5Options');
+    var cards = container.querySelectorAll('.option-card');
+    var btnNext = document.getElementById('btnQ5Next');
+    var somethingElseCard = document.getElementById('somethingElseCard');
+    var somethingElseInput = document.getElementById('somethingElseInput');
+
+    cards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        var value = card.getAttribute('data-value');
+
+        if (card.classList.contains('selected')) {
+          card.classList.remove('selected');
+          var idx = answers.q5.indexOf(value);
+          if (idx > -1) answers.q5.splice(idx, 1);
+        } else {
+          card.classList.add('selected');
+          answers.q5.push(value);
+        }
+
+        // Show/hide something else input
+        if (somethingElseCard.classList.contains('selected')) {
+          somethingElseInput.classList.add('visible');
+          somethingElseInput.focus();
+        } else {
+          somethingElseInput.classList.remove('visible');
+          somethingElseInput.value = '';
+          answers.somethingElseText = '';
+        }
+
+        btnNext.disabled = answers.q5.length === 0;
+      });
+    });
+
+    somethingElseInput.addEventListener('input', function() {
+      answers.somethingElseText = somethingElseInput.value.trim();
+    });
+  }
+
+  // ===== NAVIGATION =====
+  window.goToScreen = function(targetId) {
+    var current = document.getElementById(currentScreen);
+    var target = document.getElementById(targetId);
+    var progressBar = document.getElementById('progressBar');
+
+    // Fade out current
+    current.classList.remove('visible');
+
+    setTimeout(function() {
+      current.classList.remove('active');
+      target.classList.add('active');
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'auto' });
+
+      // Update progress bar
+      var stepMap = {
+        'screen-welcome': 0,
+        'screen-q1': 1,
+        'screen-q2': 2,
+        'screen-q3': 3,
+        'screen-q4': 4,
+        'screen-q5': 5,
+        'screen-results': 6
+      };
+      var step = stepMap[targetId] || 0;
+
+      if (step >= 1 && step <= 5) {
+        progressBar.classList.add('visible');
+        document.getElementById('progressLabel').textContent = 'Step ' + step + ' of 5';
+        document.getElementById('progressFill').style.width = (step / 5 * 100) + '%';
+
+        var dots = document.querySelectorAll('.progress-dot');
+        dots.forEach(function(dot) {
+          var dotStep = parseInt(dot.getAttribute('data-step'));
+          dot.classList.remove('active', 'completed');
+          if (dotStep === step) dot.classList.add('active');
+          else if (dotStep < step) dot.classList.add('completed');
+        });
+      } else {
+        progressBar.classList.remove('visible');
+      }
+
+      // Fade in target
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          target.classList.add('visible');
+        });
+      });
+
+      currentScreen = targetId;
+    }, 300);
+  };
+
+  // ===== SCORING =====
+  function calculateScores() {
+    var scores = { R: 0, E: 0, S: 0, P: 0, X: 0, C: 0, T: 0 };
+
+    // Q1 + Q4
+    answers.q1.forEach(function(key) { scores[key]++; });
+    answers.q4.forEach(function(key) { scores[key]++; });
+
+    // Directness
+    var directness = { direct: 0, balanced: 0, indirect: 0 };
+    if (answers.q2) directness[answers.q2]++;
+    if (answers.q3) directness[answers.q3]++;
+
+    // Find top directness
+    var topDirectness = 'balanced';
+    var maxDir = 0;
+    for (var d in directness) {
+      if (directness[d] > maxDir) {
+        maxDir = directness[d];
+        topDirectness = d;
+      }
+    }
+
+    // Find top styles
+    var maxScore = 0;
+    STYLE_ORDER.forEach(function(key) {
+      if (scores[key] > maxScore) maxScore = scores[key];
+    });
+    var topStyles = STYLE_ORDER.filter(function(key) { return scores[key] === maxScore; });
+
+    return {
+      scores: scores,
+      directness: directness,
+      topDirectness: topDirectness,
+      topStyles: topStyles,
+      maxScore: maxScore
+    };
+  }
+
+  // ===== RESULTS =====
+  window.showResults = function() {
+    // Save something else text
+    if (document.getElementById('somethingElseCard').classList.contains('selected')) {
+      answers.somethingElseText = document.getElementById('somethingElseInput').value.trim();
+    }
+
+    var result = calculateScores();
+    renderResults(result);
+    goToScreen('screen-results');
+
+    // Animate after transition
+    setTimeout(function() { animateResults(result); }, 600);
+  };
+
+  function renderResults(result) {
+    var name = document.getElementById('userName').value.trim();
+    var email = document.getElementById('userEmail').value.trim();
+
+    // Name display
+    document.getElementById('resultsName').textContent = name + (email ? ' - ' + email : '');
+
+    // Top style hero
+    var topNames = result.topStyles.map(function(k) { return STYLES[k].name; });
+    var topDescs = result.topStyles.map(function(k) { return STYLES[k].desc; });
+    var topColors = result.topStyles.map(function(k) { return STYLES[k].color; });
+
+    var heroEl = document.getElementById('topStyleHero');
+    if (topColors.length === 1) {
+      heroEl.style.borderTop = '4px solid ' + topColors[0];
+    } else {
+      heroEl.style.borderTop = '4px solid transparent';
+      heroEl.style.borderImage = 'linear-gradient(90deg, ' + topColors.join(', ') + ') 1';
+    }
+
+    document.getElementById('topStyleName').textContent = topNames.join(' + ');
+    document.getElementById('topStyleName').style.color = topColors.length === 1 ? topColors[0] : 'var(--bg-dark)';
+    document.getElementById('topStyleDesc').innerHTML = topDescs.join('<br><br>');
+
+    // Chart bars
+    var chartContainer = document.getElementById('chartBars');
+    chartContainer.innerHTML = '';
+    STYLE_ORDER.forEach(function(key) {
+      var style = STYLES[key];
+      var score = result.scores[key];
+      var displayName = key === 'X' ? 'Explorer' : style.name;
+      var displayLetter = key === 'X' ? 'E' : key;
+      var row = document.createElement('div');
+      row.className = 'chart-row';
+
+      var pct = score === 0 ? 0 : (score / 2 * 100);
+      var showScoreInside = score > 0;
+
+      row.innerHTML =
+        '<div class="chart-label"><span class="chart-letter" style="color:' + style.color + '">' + displayLetter + '</span>' + displayName + '</div>' +
+        '<div class="chart-bar-track"><div class="chart-bar-fill" data-target="' + pct + '" style="background:' + style.color + ';">' +
+        (showScoreInside ? '<span class="chart-score">' + score + '</span>' : '') +
+        '</div></div>' +
+        (!showScoreInside ? '<span class="chart-score-outside">0</span>' : '<span class="chart-score-outside" style="visibility:hidden">0</span>');
+
+      chartContainer.appendChild(row);
+    });
+
+    // Directness
+    var dirLabel = result.topDirectness.charAt(0).toUpperCase() + result.topDirectness.slice(1);
+    document.getElementById('directnessLabel').textContent = dirLabel;
+
+    var segments = document.querySelectorAll('.meter-segment');
+    var dirColorMap = { indirect: '#4ca8e8', balanced: '#e8a44c', direct: '#e8604c' };
+    segments.forEach(function(seg) {
+      var level = seg.getAttribute('data-level');
+      if (level === result.topDirectness) {
+        seg.style.background = dirColorMap[level];
+      } else {
+        seg.style.background = 'var(--border)';
+      }
+    });
+
+    // Coaching areas
+    var tagsContainer = document.getElementById('areasTags');
+    tagsContainer.innerHTML = '';
+    answers.q5.forEach(function(area) {
+      var displayArea = area;
+      if (area === 'Something else' && answers.somethingElseText) {
+        displayArea = answers.somethingElseText;
+      } else if (area === 'Something else') {
+        return;
+      }
+      var tag = document.createElement('span');
+      tag.className = 'area-tag';
+      tag.textContent = displayArea;
+      tagsContainer.appendChild(tag);
+    });
+  }
+
+  function animateResults(result) {
+    // Reveal top style name
+    setTimeout(function() {
+      document.getElementById('topStyleName').classList.add('revealed');
+    }, 100);
+
+    setTimeout(function() {
+      document.getElementById('topStyleDesc').classList.add('revealed');
+    }, 400);
+
+    // Animate chart bars
+    var bars = document.querySelectorAll('.chart-bar-fill');
+    bars.forEach(function(bar, i) {
+      setTimeout(function() {
+        var target = bar.getAttribute('data-target');
+        bar.style.width = target + '%';
+        if (parseFloat(target) === 0) {
+          bar.style.width = '0%';
+        }
+      }, 300 + i * 100);
+    });
+  }
+
+  // ===== COPY RESULTS =====
+  window.copyResults = function() {
+    var result = calculateScores();
+    var name = document.getElementById('userName').value.trim();
+    var email = document.getElementById('userEmail').value.trim();
+    var reflection1 = document.getElementById('reflection1').value.trim();
+    var reflection2 = document.getElementById('reflection2').value.trim();
+
+    var topNames = result.topStyles.map(function(k) { return STYLES[k].name; });
+
+    var scoreStr = STYLE_ORDER.map(function(key) {
+      var letter = key === 'X' ? 'E' : key;
+      return letter + ':' + result.scores[key];
+    }).join(' ');
+
+    var dirLabel = result.topDirectness.charAt(0).toUpperCase() + result.topDirectness.slice(1);
+
+    var areas = answers.q5.map(function(area) {
+      if (area === 'Something else' && answers.somethingElseText) {
+        return answers.somethingElseText;
+      }
+      if (area === 'Something else') return null;
+      return area;
+    }).filter(Boolean);
+
+    var text = 'RESPECT Styles Assessment Results\n';
+    text += '==================================\n';
+    if (name) text += 'Name: ' + name + '\n';
+    if (email) text += 'Email: ' + email + '\n';
+    text += '\nTop Coaching Style(s): ' + topNames.join(', ') + '\n';
+    text += 'All Scores: ' + scoreStr + '\n';
+    text += '\nDirectness Level: ' + dirLabel + '\n';
+    text += '\nCoaching Experience Areas:\n';
+    areas.forEach(function(a) { text += '- ' + a + '\n'; });
+
+    if (reflection1) {
+      text += '\nReflection 1: ' + reflection1 + '\n';
+    }
+    if (reflection2) {
+      text += '\nReflection 2: ' + reflection2 + '\n';
+    }
+
+    navigator.clipboard.writeText(text).then(function() {
+      var successEl = document.getElementById('copySuccess');
+      successEl.classList.add('visible');
+      setTimeout(function() { successEl.classList.remove('visible'); }, 3000);
+    }).catch(function() {
+      // Fallback for older browsers or file:// protocol
+      var textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        var successEl = document.getElementById('copySuccess');
+        successEl.classList.add('visible');
+        setTimeout(function() { successEl.classList.remove('visible'); }, 3000);
+      } catch(e) {
+        alert('Could not copy. Please select and copy manually.');
+      }
+      document.body.removeChild(textarea);
+    });
+  };
+
+  // ===== START OVER =====
+  window.startOver = function() {
+    // Reset answers
+    answers = { q1: [], q2: null, q3: null, q4: [], q5: [], somethingElseText: '' };
+
+    // Reset all option cards
+    document.querySelectorAll('.option-card').forEach(function(card) {
+      card.classList.remove('selected', 'disabled');
+    });
+
+    // Reset counters
+    ['q1', 'q4'].forEach(function(qKey) {
+      var countEl = document.getElementById(qKey + 'Count');
+      var counterEl = document.getElementById(qKey + 'Counter');
+      if (countEl) countEl.textContent = '0';
+      if (counterEl) counterEl.classList.remove('complete');
+    });
+
+    // Reset all next buttons
+    ['btnQ1Next', 'btnQ2Next', 'btnQ3Next', 'btnQ4Next', 'btnQ5Next'].forEach(function(id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.disabled = true;
+    });
+
+    // Reset something else
+    document.getElementById('somethingElseInput').classList.remove('visible');
+    document.getElementById('somethingElseInput').value = '';
+
+    // Reset reflections
+    document.getElementById('reflection1').value = '';
+    document.getElementById('reflection2').value = '';
+
+    // Reset chart animations
+    document.getElementById('topStyleName').classList.remove('revealed');
+    document.getElementById('topStyleDesc').classList.remove('revealed');
+    document.querySelectorAll('.chart-bar-fill').forEach(function(bar) {
+      bar.style.width = '0%';
+    });
+
+    // Go to welcome
+    goToScreen('screen-welcome');
+  };
+
+  // Start
+  document.addEventListener('DOMContentLoaded', init);
+  if (document.readyState !== 'loading') init();
+})();
+</script>
+</body>
+</html>
